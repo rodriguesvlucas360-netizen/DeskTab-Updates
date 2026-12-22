@@ -30,7 +30,7 @@
 |---|---|
 | 🖥️ **Sul PC** | DeskTab per Windows 11: editor per creare tasti e profili, e il server a cui si collegano i tablet. |
 | 📱 **Sul tablet** | App Android, oppure iPhone e iPad (dal browser o con l'app). Ogni tasto esegue un'azione sul PC. |
-| 🔌 **Collegamento** | Wi-Fi sulla stessa rete o cavo USB (Android). Accoppiamento con un codice di 6 cifre. |
+| 🔌 **Collegamento** | Wi-Fi sulla stessa rete o cavo USB (Android), anche senza Debug USB. Accoppiamento con un codice di 6 cifre. |
 | 🎛️ **Integrazioni** | Spotify, Discord, monitor di sistema, misuratori audio, PowerPoint, Photoshop, Forza Horizon 6, Wave Link, Steam, Bitfocus Companion. |
 
 ---
@@ -205,25 +205,41 @@ Profili, tasti, plugin e accoppiamenti **restano** dopo ogni aggiornamento.
 <details>
 <summary><b>Posso usare il cavo USB invece del Wi-Fi?</b></summary>
 
-Sì, con Android: attiva *Opzioni sviluppatore → Debug USB* sul tablet e collegalo. DeskTab crea da solo il collegamento
-(se manca `adb`, lo scarica da *Impostazioni → Collegamento via cavo USB*). Il tablet passa al cavo in un secondo e torna
-al Wi-Fi quando lo stacchi.
+Sì, con Android, e **senza attivare il Debug USB** (da DeskTab 1.36 con l'app Android 1.28):
+
+1. collega il tablet al PC e, se chiede come usare l'USB, scegli **Trasferimento file**;
+2. sul PC apri *Impostazioni → Dispositivi → Collegamento via cavo USB*, premi **Attiva** accanto al tablet e conferma la richiesta di Windows;
+3. sul tablet consenti a DeskTab di usare l'accessorio.
+
+Si fa una volta sola: poi basta collegare il cavo. Quando lo stacchi il tablet torna al Wi-Fi.
 </details>
 
 <details>
-<summary><b>Perché per il cavo serve il Debug USB? È sicuro?</b></summary>
+<summary><b>Il cavo senza Debug USB è sicuro? Che cosa cambia sul PC?</b></summary>
 
-È una domanda giusta. Android non permette a un'app normale di comunicare con il PC attraverso il cavo: l'unico canale
-disponibile è quello di sviluppo (`adb`), che si accende con il *Debug USB*. DeskTab lo usa solo per far passare dal cavo la
-stessa connessione che usa in Wi-Fi e per aprire l'app quando colleghi il tablet. Non legge i tuoi file e non cambia niente
-sul dispositivo.
+Il tablet usa DeskTab come **accessorio USB**, una funzione normale di Android: niente Opzioni sviluppatore e nessuna nuova
+scheda di rete sul PC. DeskTab non legge i file del tablet.
+
+Di solito Windows tratta il tablet come un archivio di file. **Attiva** gli assegna il driver USB di Microsoft che c'è già in
+Windows (WinUSB), con un piccolo pacchetto firmato da un certificato creato sul tuo PC. Il certificato è attendibile solo lì e la sua
+chiave viene cancellata subito, quindi nessuno può usarlo per firmare altro.
+
+Due cose da sapere:
+
+- con molti tablet i file non si vedono più in *Esplora file* su quel PC, neanche per altri tablet dello stesso tipo. **Ripristina il
+  trasferimento file** rimette il driver di prima e toglie pacchetto e certificato;
+- sui PC aziendali le regole dell'amministratore possono impedire l'attivazione: in quel caso usa il Wi-Fi.
+</details>
+
+<details>
+<summary><b>E il collegamento con il Debug USB?</b></summary>
+
+C'è ancora, per chi lo usa già: attiva *Opzioni sviluppatore → Debug USB* sul tablet e collegalo (se manca `adb`, DeskTab lo scarica
+da *Impostazioni → Dispositivi → Collegamento via cavo USB*). In più può aprire da solo l'app quando colleghi il tablet.
 
 La prima volta Android chiede se autorizzare quel PC (*«Consentire il debug USB?»*): un computer che non hai autorizzato non
 può fare niente. Per stare tranquillo autorizza solo il tuo PC, non collegare il tablet a computer di cui non ti fidi con il
 debug acceso e spegnilo quando non usi il cavo. In *Opzioni sviluppatore* puoi anche revocare tutte le autorizzazioni date.
-
-**Preferisci non attivarlo?** Nessun problema: in **Wi-Fi** DeskTab funziona senza Debug USB e con tutte le funzioni (tasti,
-manopole, monitor sul tablet). Il cavo è solo un'alternativa per chi non ha una rete a disposizione.
 </details>
 
 <details>
